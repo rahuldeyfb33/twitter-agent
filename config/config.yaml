@@ -1,0 +1,87 @@
+# ============================================================
+# Twitter Agent Configuration
+# ============================================================
+
+# --- Twitter Access ---
+# Method: "twikit" (recommended, free, uses cookies) or "tweepy" (requires API keys)
+twitter_method: "twikit"
+
+# If using twikit (recommended - no API keys needed)
+twitter_credentials:
+  username: "XXXX"     # e.g. john_doe
+  email: "XXXX"           # e.g. john@example.com
+  password: "XXXX"
+
+# If using tweepy (paid Twitter API required):
+# twitter_api_keys:
+#   bearer_token: "YOUR_BEARER_TOKEN"
+#   api_key: "YOUR_API_KEY"
+#   api_secret: "YOUR_API_SECRET"
+#   access_token: "YOUR_ACCESS_TOKEN"
+#   access_token_secret: "YOUR_ACCESS_TOKEN_SECRET"
+
+# --- LLM Configuration ---
+# Choose your LLM provider: "openai", "gemini", "anthropic"
+#llm_provider: "openai"
+#llm_model: "gpt-5.2"   # gpt-4o, gemini-1.5-flash, claude-3-haiku-20240307, etc.
+
+llm_provider: "gemini"
+llm_model: "gemini-3-flash-preview"
+
+
+# API Keys (set only the one you need)
+llm_api_keys:
+  openai: "XXXX"
+  gemini: "XXXXX"
+  anthropic: "XXXXX"
+
+# --- Tweet Settings ---
+tweets_to_fetch: 20       # Number of tweets to pull from timeline
+
+# --- Your Preferences (used for filtering) ---
+# The agent will prioritize tweets matching these and deprioritize others
+preferences:
+  topics_of_interest:
+    - "Current World Affairs"
+    - "Indian Politics"
+    - "Geopolitics"
+    - "Top Trending Topics"
+    - "Tech Innovations"
+  topics_to_ignore:
+    - "Sexual content"
+    - "Celebrity gossip"
+    - "Repeated takes on the same news"
+    - "Memes with no substance"
+  preferred_languages:
+    - "English"
+  min_engagement: 10       # Minimum likes+retweets to include a tweet (0 = include all)
+  ignore_retweets: false   # Set true to skip plain retweets
+
+# --- Agent Prompt Template ---
+# You can fully customize what the agent does here.
+agent_prompt: |
+  You are a smart Twitter digest assistant. Your job is to:
+  1. Read the provided tweets from the user's timeline
+  2. FILTER: Remove low-quality content like ads, spam, repetitive takes, 
+     and topics the user dislikes: {topics_to_ignore}
+  3. PRIORITIZE: Focus on tweets about topics the user cares about: {topics_of_interest}
+  4. SUMMARIZE: Produce a clean, scannable daily digest
+
+  Format your output as follows:
+
+  ## 🗞️ Your Twitter Digest — {date}
+  
+  ### 🔥 Top Stories & Insights ({count} highlights)
+  For each important tweet/thread, write 1-2 sentences explaining what it's about and why it matters.
+  Group related tweets together. Include the author's @handle.
+
+  ### 💡 Quick Takes
+  Bullet list of interesting one-liners, tips, or quotes worth remembering.
+
+  ### 📊 Trending Topics
+  What themes/topics are dominating your timeline today?
+
+  ### ⏭️ What You Can Skip
+  One sentence on what you're leaving out and why.
+
+  Be concise. The whole digest should be readable in under 5 minutes.
